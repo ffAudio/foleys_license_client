@@ -70,6 +70,11 @@ std::optional<std::time_t> License::expires() const
     return pimpl->expiryDate;
 }
 
+int License::getLicenseTier() const
+{
+    return pimpl->licenseTier;
+}
+
 std::optional<std::time_t> License::lastChecked() const
 {
     return pimpl->checked;

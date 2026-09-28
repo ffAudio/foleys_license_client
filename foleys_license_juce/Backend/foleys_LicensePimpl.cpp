@@ -36,7 +36,7 @@ struct License::Pimpl : public juce::ChangeListener
 
     [[nodiscard]] std::string getLicenseeEmail() const { return email; }
 
-    void fetchLicenseData (std::string_view action = {}, const std::vector<std::pair<std::string, FF_STRING>>& data = {})
+    void fetchLicenseData (std::string_view action = { }, const std::vector<std::pair<std::string, FF_STRING>>& data = { })
     {
         updater->fetchLicenseData (action, data);
     }
@@ -80,7 +80,7 @@ struct License::Pimpl : public juce::ChangeListener
             }
         }
 
-        return {};
+        return { };
     }
 
     void changeListenerCallback (juce::ChangeBroadcaster*) override
@@ -130,7 +130,7 @@ struct License::Pimpl : public juce::ChangeListener
                 }
                 else
                 {
-                    demoEndDate = {};
+                    demoEndDate = { };
                 }
             }
             else
@@ -139,12 +139,15 @@ struct License::Pimpl : public juce::ChangeListener
                 demoDays      = 0;
             }
 
+            if (object->hasProperty (LicenseID::licensee_tier))
+                licenseTier = object->getProperty (LicenseID::licensee_tier);
+
             if (object->hasProperty (LicenseID::error))
             {
                 return { LicenseDefines::Error::ServerError, object->getProperty (LicenseID::error).toString().toRawUTF8() };
             }
 
-            return { LicenseDefines::Error::NoError, {} };
+            return { LicenseDefines::Error::NoError, { } };
         }
 
         activatedFlag = false;
@@ -166,6 +169,7 @@ struct License::Pimpl : public juce::ChangeListener
     std::atomic<bool>                                       demoAvailable         = false;
     std::atomic<int>                                        demoDays              = 0;
     std::atomic<bool>                                       lastActionWasActivate = false;
+    std::atomic<int>                                        licenseTier           = 0;
 
     Pimpl (const Pimpl&)            = delete;
     Pimpl (const Pimpl&&)           = delete;

@@ -38,6 +38,7 @@ static constexpr const char* activate        = "activate";
 static constexpr const char* deactivate      = "deactivate";
 static constexpr const char* license_expires = "license_expires";
 static constexpr const char* licensee_email  = "licensee_email";
+static constexpr const char* licensee_tier   = "tier";
 static constexpr const char* demo_available  = "demo_available";
 static constexpr const char* demo_days       = "demo_days";
 static constexpr const char* demo_ends       = "demo_ends";

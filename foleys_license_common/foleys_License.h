@@ -137,6 +137,11 @@ public:
     std::vector<Activation> getActivations() const;
 
     /**
+     * @return the tier of the license on the server
+     */
+    int getLicenseTier() const;
+
+    /**
      * Check if the user is allowed to start a demo
      * @return true, if a demo is available. False if the product doesn't offer one or the demo was already used.
      */
