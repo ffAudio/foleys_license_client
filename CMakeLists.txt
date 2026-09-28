@@ -49,7 +49,7 @@ option(PREBUILT_SODIUM "Use the prebuilt sodium library" ON)
 option(FOLEYS_LICENSING_HAS_JUCE "Use JUCE functions and bindings" OFF)
 
 if (FOLEYS_LICENSING_HAS_JUCE)
-    include(juce)
+    include(Juce)
     if (FOLEYS_LICENSING_BUILD_EXAMPLES)
         add_subdirectory(examples/juce_plugin)
     endif ()

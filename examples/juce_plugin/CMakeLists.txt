@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.24.1 FATAL_ERROR)
 # ================================================================================
 
 
-include(juce)
+include(Juce)
 
 set(EXAMPLE_FORMATS AU VST3 Standalone)
 

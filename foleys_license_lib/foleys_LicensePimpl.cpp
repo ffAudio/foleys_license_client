@@ -134,6 +134,7 @@ struct License::Pimpl : public LicenseUpdater::Observer
     std::atomic<bool>            demoAvailable         = false;
     std::atomic<int>             demoDays              = 0;
     std::atomic<bool>            lastActionWasActivate = false;
+    std::atomic<int>             licenseTier           = 0;
     std::optional<std::time_t>   expiryDate;
     std::optional<std::time_t>   checked;
 

@@ -43,6 +43,8 @@ jobs:
       - name: Add msbuild to PATH
         if: runner.os == 'windows'
         uses: microsoft/setup-msbuild@v2
+        with:
+          version: '17.6'
 
       - name: Configure CMake
         run: cmake --preset ${{ matrix.CMAKE_PRESET }} --log-level=VERBOSE -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DFOLEYS_LICENSING_HAS_JUCE=${{ matrix.using_juce }}
