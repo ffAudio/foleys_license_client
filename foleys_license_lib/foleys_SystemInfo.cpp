@@ -14,7 +14,7 @@
 
 #include "foleys_SystemInfo.h"
 
-#include <platform_folders.h>
+#include <sago/platform_folders.h>
 #include <ghc/filesystem.hpp>
 
 namespace foleys
