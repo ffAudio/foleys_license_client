@@ -16,11 +16,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-latest, windows-latest ]
+        os: [ macos-latest, windows-2022 ]
         build_type: [ Debug, Release ]
         using_juce: [ 1, 0 ]
         include:
-          - os: windows-latest
+          - os: windows-2022
             CMAKE_PRESET: msvc
           - os: macos-latest
             CMAKE_PRESET: clang
